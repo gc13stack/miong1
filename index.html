@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14171b">
+  <meta name="apple-mobile-web-app-title" content="Miong">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <title>Miong · Taman Bermain Kucing</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="art.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a href="index.html" class="brand" aria-label="Miong, beranda"><span class="brand-icon"><span class="paw" aria-hidden="true"></span></span>miong<span class="brand-period">.</span></a>
+      <button class="sound" id="sound" type="button" aria-pressed="false"><span aria-hidden="true" id="sound-icon">♪</span><span id="sound-label">Suara mati</span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div class="eyebrow"><span></span> TAMAN BERMAIN KUCING</div>
+      <h1 id="title">Kejar, <em>Miong!</em></h1>
+      <p>Ikan, tikus, atau kunang-kunang? Pilih mainannya dan biarkan si kecil mengejar.</p>
+    </section>
+
+    <div class="layout">
+      <section class="game panel" id="game" aria-label="Arena bermain">
+        <div class="game-header">
+          <div class="arena-label"><span class="status-dot"></span><div><b id="arena-title">Kolam Koi</b><small id="arena-status">Siap bermain</small></div></div>
+          <div class="score"><span>TERTANGKAP</span><strong id="score">0</strong></div>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="canvas" aria-hidden="true"></canvas>
+          <button type="button" class="keyboard-target" id="keyboard-target" hidden>Tangkap mainan</button>
+          <div class="stage-overlay" id="stage-overlay">
+            <button class="start" type="button" id="start"><span class="play" aria-hidden="true"></span><span id="start-label">Mulai bermain</span></button>
+            <small id="stage-hint">Ketuk mainan yang bergerak</small>
+          </div>
+        </div>
+        <div class="game-footer">
+          <div class="game-actions">
+            <button type="button" class="utility" id="pause" disabled><span class="pause-icon" aria-hidden="true"></span><span id="pause-label">Jeda</span></button>
+            <button type="button" class="utility" id="reset"><span class="reset-icon" aria-hidden="true">↻</span>Ulangi</button>
+          </div>
+          <button type="button" class="utility" id="fullscreen"><span class="fullscreen-icon" aria-hidden="true"></span><span id="fullscreen-label">Layar penuh</span></button>
+        </div>
+      </section>
+      <aside class="settings panel" aria-label="Pengaturan permainan">
+        <h2>Pilih mainan</h2>
+        <div class="toy-list" role="group" aria-label="Mainan">
+          <button class="toy" type="button" data-toy="fish" aria-pressed="true"><span class="toy-icon fish"><canvas width="88" height="88" aria-hidden="true"></canvas></span><span class="toy-copy"><b>Ikan koi</b><small>Berenang di kolam</small></span><span class="radio" aria-hidden="true"></span></button>
+          <button class="toy" type="button" data-toy="mouse" aria-pressed="false"><span class="toy-icon mouse"><canvas width="88" height="88" aria-hidden="true"></canvas></span><span class="toy-copy"><b>Tikus kecil</b><small>Berlari di lantai</small></span><span class="radio" aria-hidden="true"></span></button>
+          <button class="toy" type="button" data-toy="glow" aria-pressed="false"><span class="toy-icon glow"><canvas width="88" height="88" aria-hidden="true"></canvas></span><span class="toy-copy"><b>Kunang-kunang</b><small>Berkelip di malam hari</small></span><span class="radio" aria-hidden="true"></span></button>
+        </div>
+        <div class="speed">
+          <label for="speed">Kecepatan</label><output id="speed-label" for="speed">Sedang</output>
+          <input id="speed" type="range" min="1" max="5" value="3" aria-valuetext="Sedang">
+          <div class="speed-scale"><span>Pelan</span><span>Cepat</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="tip"><span class="tip-icon" aria-hidden="true">✧</span><p><b>Untuk si kecil</b><br>Letakkan layar di permukaan datar dan temani kucingmu saat bermain.</p><small id="offline" role="status" hidden>Siap dimainkan offline</small></div>
+  </main>
+</body>
+</html>
